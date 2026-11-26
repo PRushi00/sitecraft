@@ -14,7 +14,7 @@ Thanks for choosing us. These answers let us quote accurately and design the rig
 5. New site or a redesign? If a redesign, the current URL, and what you like and dislike about it:
 6. Pages you need (e.g. Home, About, Services, Pricing, Gallery, Contact, Blog):
 7. Must-have features (contact form, booking, online payments, newsletter, maps, multiple languages, member area):
-8. How often will you update content yourself? (never / a few times a year / monthly / weekly)
+8. Do you want to edit text and images yourself after launch? (If yes, we add an editing panel and quote it. If no, later changes are a separate job.)
 9. Two or three websites you like, from any industry, and what you like about each:
 10. Anything you definitely *don't* want:
 
@@ -39,7 +39,8 @@ CLIENT SLUG:
 TRACK:            A website · B cinematic 3D/scroll · D motion background (playbook §2)
 SCALE:            Medium (1–6 page marketing site) · Large (app, shop, accounts, data)
 AUTONOMY:         GATED until G1, then AUTONOMOUS between gates
-INCLUDED ROUNDS:  (from the quote)
-DEPLOY TARGET:    Vercel (client's team) · other:
+INCLUDED ROUNDS:  2 (a third round is a change request)
+HOSTING:          Nandan's Vercel team during the build, transferred to the client's at G5
+CMS:              no · yes (client asked to edit content themselves; quoted at G1)
 CUTAWAY:          not offered · offered · accepted
 ```

@@ -1,59 +1,69 @@
 # sitecraft
 
-A Claude Code team that builds websites for paying clients, from the client's brief and the quote to a launched site the client owns, with a handover.
+A Claude Code team that builds websites for paying clients. It goes from the client's brief and the quote to a launched site that is handed over to the client, with everything in their name.
 
 - **Backbone:** [10x-Team](https://github.com/Jaan-Mustafa/10x-Team)'s 12-role process: phases 0–6, `.10x/` state, ADRs, hard gates.
 - **Craft:** `claude-build-playbook` for every design and build decision.
 - **Taste:** design, motion and 3D skills loaded per phase ([skill-map](skills/sitecraft/skill-map.md)), including Emil Kowalski's animation pack.
-- **Client layer:** five gates (scope & quote, direction, slice, preview, launch), change requests, a launch checklist and a client handover.
-- **Independent critic:** `site-critic` reviews every round in a fresh context, because 10x's role switching would otherwise mean the builder grades its own work.
+- **Client layer:**
+  - Five gates. Only **G1 scope & quote** and **G5 launch & handover** wait for you; G2–G4 notify your phone and keep going.
+  - 2 revision rounds, change requests for anything beyond them.
+  - One build, then a full handover: no care plan, and later work is a new quote.
+- **Nothing is self-reviewed:** `site-critic` (design, fresh context), `site-qa` (testing; the only one that marks bugs VERIFIED) and `site-bugfix` (fixes).
+
+Why each rule exists: [DECISIONS.md](DECISIONS.md).
 
 ## Start it
 
-In the Claude desktop app (the critic and QA need its built-in browser), open a session and type:
+In the Claude desktop app (the agents need its built-in browser), open a session and type:
 
 > /sitecraft
 
-Add the brief or a client folder after the command if you have one, e.g. `/sitecraft ~/dev/clients/bakery`. Each client gets its own folder and private repo (`~/dev/clients/<slug>`, `client-<slug>`).
+Add the brief or a client folder after the command if you have one, e.g. `/sitecraft ~/dev/clients/bakery`. Each client gets its own folder and private repo (`~/dev/clients/<slug>`, `client-<slug>`). The lead turns on Remote Control and keep-awake for the build.
 
-## Install
+## Install on a new machine
 
 ```bash
-claude plugin marketplace add ~/dev/sitecraft     # or: claude plugin marketplace add PRushi00/sitecraft
+git clone https://github.com/PRushi00/sitecraft ~/dev/sitecraft
+bash ~/dev/sitecraft/scripts/install-vendor.sh                  # Emil's pack + cutaway into ~/.claude/skills (never overwrites)
+claude plugin marketplace add ~/dev/sitecraft
 claude plugin install sitecraft@sitecraft
+bash ~/dev/sitecraft/skills/sitecraft/scripts/check-skills.sh  # every line should say ok
 ```
 
-Requires:
-
+You'll also need:
 - the **10x-Team** plugin
-- the user skills listed in the skill map: run `bash skills/sitecraft/scripts/check-skills.sh` and every line should say `ok`
-- the Vercel MCP, the built-in browser, and the chrome-devtools MCP
+- your own skills from `PRushi00/claude-skills`
+- the Vercel MCP, the built-in browser and the chrome-devtools MCP
 
-Figma, motionsites, domain-aware-threejs, Neon, and Framer or Floot are used when the project needs them.
+Figma, motionsites, domain-aware-threejs, Neon, and Framer or Floot are used when a project needs them.
 
 ## Layout
 
 ```
-.claude-plugin/          plugin.json, marketplace.json
+.claude-plugin/           plugin.json, marketplace.json
 skills/sitecraft/
-  SKILL.md               the lead: precedence, 10x overrides, client gates, done-definition, cutaway rule
-  skill-map.md           10x phase → roles → skills → MCPs → state files
-  templates/             client-brief (questionnaire), launch-checklist, handover (client-facing)
-  scripts/               check-skills.sh (connection check), test-check-skills.sh
-agents/site-critic.md    fresh-context design critic; never edits code
-lessons.md               seed for ~/.claude/sitecraft/lessons.md (permanent, across clients)
+  SKILL.md                the lead: precedence, 10x overrides, gates, quote terms, hosting & handover, done-definition
+  skill-map.md            10x phase → roles → skills → agents/MCPs → state files
+  templates/              client-brief (questionnaire), launch-checklist, handover (client-facing)
+  scripts/                check-skills.sh (connection check), test-check-skills.sh
+agents/                   site-critic, site-qa, site-bugfix
+vendor/
+  emil-skills/            Emil Kowalski's pack, 18 skills plus his apple-design (MIT, see its LICENSE)
+  cutaway/                Nyxera0x's cutaway, built on whaleyxbt/claude-motion (MIT; samples CC0)
+scripts/install-vendor.sh copies vendor/ into ~/.claude/skills
+DECISIONS.md              the decision log
+lessons.md                seed for ~/.claude/sitecraft/lessons.md (permanent, across clients)
 ```
 
-Per-machine files, not in this repo: `~/.claude/sitecraft/lessons.md` and `~/.claude/sitecraft/rate-card.md`. The rate card is your prices; the lead asks for it on the first quote.
+`vendor/` isn't loaded as plugin skills, so nothing gets loaded twice. The installer puts the skills in `~/.claude/skills`.
 
-## Precedence
+Per-machine files, not in this repo:
+- `~/.claude/sitecraft/lessons.md`
+- `~/.claude/sitecraft/rate-card.md`: your prices. The lead asks for them on the first quote.
 
-1. Your chat message.
-2. Safety and the always-gated stops.
-3. 10x-Team.
-4. claude-build-playbook.
-5. sitecraft's overrides, which settle the known conflicts between the two. For example: `.10x/` is the only state, and grouped questions are used once a brief exists.
+## Credits
 
-## cutaway
-
-`cutaway` is an opt-in add-on. The lead offers it only when a brief has a product image and asks for a 3D showcase or exploded view. Its first run needs `npm install`, Playwright Chromium, ffmpeg and Python.
+- Emil Kowalski's skills pack (aiforui.dev), MIT.
+- cutaway by Nyxera0x, built on whaleyxbt/claude-motion, MIT. Its sound samples are CC0, listed in `vendor/cutaway/sfx/samples/SOURCES.md`.
+- 10x-Team by Md Rizabul, MIT. It's installed as its own plugin, not vendored.

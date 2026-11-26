@@ -16,20 +16,20 @@
 | Analytics | | |
 | Form inbox or CRM | | |
 
-Keep your passwords in your own password manager. We never need them. If we work on the site again, you can invite us to the account and remove us afterwards.
+Everything above is yours from today. Keep your passwords in your own password manager; we never need them. If you hire us for changes later, you can invite us to the account and remove us afterwards.
 
 ## Changing content
-- How to edit text and images (CMS steps, or how to ask us):
-- What you shouldn't change without asking (anything that might break):
+- If you have a CMS, how to edit text and images:
+- If there's no CMS: changes are a new job. Ask us, or any developer, for a quote.
+- What a developer should be careful with (anything that might break):
 
 ## If something goes wrong
-- The site is down or shows an error:
-- A form stops arriving:
-- Who to contact, and the response time agreed in your plan:
+- The site is down or shows an error: check the hosting status page, then roll back (steps below).
+- A form stops arriving: check where it's sent (table above), then the spam folder.
+- Monitoring alerts go to (your email, in your accounts):
 
-## What's included from here
-- Support period and what it covers:
-- Care plan, if you have one: updates, backups, monitoring, content hours:
+## After handover
+This was a one-time build. There's no ongoing maintenance included. Any update, fix or new feature from here is quoted as a separate job.
 
 ## Technical notes (for any future developer)
 - Stack, repo, and how to run it locally:

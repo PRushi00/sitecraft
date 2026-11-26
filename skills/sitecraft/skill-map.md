@@ -19,7 +19,7 @@ Which skills each 10x-Team phase loads for a client site. Load only what the tra
 | 4 Build: content | SDE, PM | `slopmonster`, `ux-copy`, `prototype` (when the client must choose between 2–3 versions of a section) | none | sde/ |
 | 4 Build: data (only with a backend) | DBA, Security | `dba`, `security-engineer`, `security-review` | Neon | dba/, security/ |
 | 5 Verify: design | QA | `design-loop`, `design-critique`, `review-animations`, `find-animation-opportunities`, `remove-animations`, `improve-animations`, `animation-performance` | site-critic agent | reviews/ (critic rounds) |
-| 5 Verify: function | QA, Security | `break-ui`, `browser-qa`, `verification-loop`, `frontend-a11y`, `accessibility-review`, `seo`, `security-review` | built-in browser, chrome-devtools, Vercel | qa/, security/, reviews/ |
+| 5 Verify: function | QA, Security | `break-ui`, `browser-qa`, `verification-loop`, `frontend-a11y`, `accessibility-review`, `seo`, `security-review` | site-qa agent (tests, marks VERIFIED), site-bugfix agent (fixes); built-in browser, chrome-devtools, Vercel | qa/, security/, reviews/, bug-log.md |
 | 6 Delivery | DevOps, SRE | `deploy`, `domains`, `env`, `documentation` | Vercel | devops/, sre/, client/handover.md |
 | Close | all | `learn-taste` | none | DESIGN.md, lessons |
 
@@ -31,5 +31,5 @@ Which skills each 10x-Team phase loads for a client site. Load only what the tra
   - Framer, if the client will edit layout often and there's no custom logic (needs the Framer MCP connected).
   - Astro, for a static content site.
   - Write the ADR even when the default wins.
-- **CMS.** Pick one only if the client edits content more than a few times a year. Otherwise the handover documents how to request changes. That can be an ongoing care-plan line in the quote.
+- **CMS.** Add one only if the client asked to edit content themselves, and quote it at G1. Otherwise there's none, and later changes are a new job.
 - **`animate-expo` and `write-swift`** are native-app skills. They're not used here.

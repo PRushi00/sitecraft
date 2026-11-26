@@ -34,9 +34,9 @@ Tick each item with evidence: a file, screenshot, URL or command output. Mark an
 - [ ] Privacy policy if there's any form, analytics or cookie. Cookie consent if there are non-essential cookies. **The client has reviewed both.**
 - [ ] Dependency audit is clean, or the exceptions are listed
 
-## Ownership and operations
-- [ ] Domain registered in the client's name. DNS steps written for them.
-- [ ] Hosting project on the client's Vercel team, or a transfer plan written in the handover
-- [ ] Analytics in the client's account
-- [ ] Uptime check and form-delivery check set up. Error monitoring if there's a backend.
-- [ ] Rollback plan: the previous deployment can be promoted back
+## Ownership and operations (transfer happens at G5)
+- [ ] Transfer steps written for each item: domain (client's name), Vercel project (to the client's team, with env vars), Neon project (to the client's org, if any), analytics, form inbox or CRM, the code repo
+- [ ] After the transfer: production checked working from the client's accounts
+- [ ] Uptime check and form-delivery check set up in the client's accounts, with alerts to the client. Error monitoring if there's a backend.
+- [ ] Rollback plan the client can follow: promote the previous deployment
+- [ ] The handover states there's no included maintenance, and later changes are a new job
