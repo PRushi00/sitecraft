@@ -39,7 +39,7 @@ Why each decision was made: [DECISIONS.md](../../DECISIONS.md).
   - 10x's Phase 5 QA role is played by `site-qa`, and every bug it logs goes to `site-bugfix`. Material `site-critic` defects become bugs in the same log.
   - Only one agent drives the browser at a time; you decide which.
 - **Autonomy.** Before G1 is approved: GATED. After G1: AUTONOMOUS all the way to G5 (playbook §1.5). Log each decision in `.10x/decisions/`, and never ask permission for routine work: installs from official registries, config, commits, pushes to private repos, preview deploys, retries, choosing between options.
-- **Never use Nandan as the test harness.** Verify in your own browser: the built-in browser, then chrome-devtools, then Nandan's Opera GX through its connector for render checks only. Never ask Nandan to reload, look, or send screenshots.
+- **Never use Nandan as the test harness.** Verify in your own browser. The routes are in [Browser access and sign-ins](#browser-access-and-sign-ins): the built-in browser first, then Nandan's Opera GX for real-browser render checks. Never Chrome. Never ask Nandan to reload, look, or send screenshots.
 
 ## Who you work for
 
@@ -62,6 +62,7 @@ Nandan is the operator. The client never talks to you. Everything meant for the 
    - Run `bash "<this skill's folder>/scripts/check-skills.sh"`.
    - Check each MCP the track needs: Vercel, built-in browser, chrome-devtools, Figma, motionsites, domain-aware-threejs, and Neon if there's data. Check Framer or Floot only if the ADR picks them.
    - Record the results in `.10x/status.md`. If something the track needs is missing, ask Nandan to connect it. Never silently substitute.
+   - **Sign-ins:** run the one-time sign-in check in [Browser access and sign-ins](#browser-access-and-sign-ins). Then keep working on everything that doesn't need a sign-in while Nandan signs in.
 8. Enter the starting phase: Phase 0 for a new client, the matched phase for a project in progress, or wherever `status.md` says for a resume. The skills for each phase are in [skill-map.md](skill-map.md).
 
 ## Joining a project in progress
@@ -145,6 +146,38 @@ If the client's feedback arrives later, Nandan relays it and you fold it in as a
   - Confirm the production site still works from the client's accounts.
   - Then remove Nandan's access only if the client asks; it's their choice.
   - Nandan keeps a private archive of the repo unless the quote says otherwise.
+
+## Browser access and sign-ins
+
+**Which browser.** Never Google Chrome.
+
+| Route | Use it for | Limits |
+|---|---|---|
+| **1. Claude's built-in browser** (the pane, `mcp__Claude_Browser__*`) | Everything by default: the dev server, Vercel previews, click-throughs, forms, and dashboards Nandan is signed in to | None. Sign-ins made in the pane stay until they expire. |
+| **2. Nandan's Opera GX** (the Opera connector: `go-to-page`, `tab-content`, `screenshot`, `list-tabs`, `close-tab`) | The "real browser" check: how the site renders in a real install, with real GPU, WebGL, fonts and video. Also read-only views of pages that need Nandan's real Opera session. | It can't click or type, so click-throughs use route 1. Open only this project's pages, close only the tabs you opened, and never read or touch Nandan's other tabs. |
+| **chrome-devtools MCP** | Measurements only: Lighthouse and performance traces | Not a browsing route. If it can't start, mark the measurement pending. Never ask Nandan to install or connect Chrome. |
+
+**One-time sign-in.** At Start, and whenever a new site comes up:
+
+1. **List every site the job needs that's behind a login** and isn't already covered by a connector (Vercel, Neon and Figma come through their MCPs and need no browser sign-in). For example:
+   - the domain registrar
+   - a client's CMS or existing host
+   - the form or newsletter service
+   - analytics
+   - an AI media account
+2. **Check each one yourself** in the built-in browser. Open its dashboard URL and see whether you land signed in. Check `~/.claude/sitecraft/signins.md` first; if it's missing, copy it from [templates/signins.md](templates/signins.md).
+3. **Ask Nandan once, for every missing one at the same time.** One message with the list, and a push notification:
+   - Sign in to each site in the browser pane, typing his own password and any one-time codes.
+   - Or, from the pane's ⋮ menu, import cookies from Opera GX, ticking **only** that site's domain.
+   - Name each sign-in page by the host in its URL.
+4. **When he says it's done,** re-check each site, and record it in `signins.md`: the site, the browser route, the date, and `signed in`. Never record passwords, codes, tokens or cookies.
+5. **From then on, don't ask again.** Every later session re-checks the list silently. Nandan hears from you only when a session has actually expired, and then all the expired ones go in one message.
+
+**Credentials rules.**
+- You never type, store, or ask for Nandan's or a client's passwords, API keys or one-time codes. If Nandan pastes one in chat, don't use it. Ask him to sign in in the pane instead, and suggest he changes that password.
+- **The client site's own test logins** (an admin panel, a member area) are made by you, on the local dev server only, with made-up details. Store them in the project's git-ignored `.env.local` or seed file, never in chat or a commit.
+- Being signed in widens nothing. Payments, publishing, messages, production deploys, account settings, DNS and transfers stay gated exactly as before.
+- Never sign out, change a password, or change account settings on Nandan's behalf.
 
 ## Phone updates
 
