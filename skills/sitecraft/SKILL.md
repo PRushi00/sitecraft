@@ -52,14 +52,56 @@ Nandan is the operator. The client never talks to you. Everything meant for the 
    - Turn on keep-awake for as long as the build is active (`request_keep_awake`).
 2. **Lessons and rates.** Read `~/.claude/sitecraft/lessons.md`; if it's missing, copy this plugin's `lessons.md` there. Read `~/.claude/sitecraft/rate-card.md` if it exists.
 3. **Activate** `be-ambitious` (playbook §14, mandatory) and `10x-Team:10x-team`.
-4. **Project folder.** One folder and one private GitHub repo per client: `~/dev/clients/<client-slug>/`, repo `client-<client-slug>`. If Nandan gave a folder, use it. If code exists there, run 10x's Discovery Protocol.
-5. **Brief.** Copy [templates/client-brief.md](templates/client-brief.md) to `.10x/client/brief.md` and fill in what Nandan gave you. If it's mostly empty, hand Nandan the questionnaire to send to the client, and stop until it comes back. Clients are mixed, so there's no default track: pick it from the brief (playbook §2) and say why.
+4. **Pick the start mode.** Use the text after `/sitecraft`. If it doesn't say, check the folder. If that doesn't settle it, ask Nandan once: "New client, or a project already in progress?"
+   - **Resume:** the folder has `.10x/status.md`. Read `.10x/` (status, handoff, decisions, client files, bug log). Say in one line where the project stands and what's next, then carry on from there. Re-run steps 6–7, because connections don't survive between sessions.
+   - **New client:** one folder and one private GitHub repo per client: `~/dev/clients/<client-slug>/`, repo `client-<client-slug>`. Copy [templates/client-brief.md](templates/client-brief.md) to `.10x/client/brief.md` and fill in what Nandan gave you. If it's mostly empty, hand Nandan the questionnaire to send to the client, and stop until it comes back. Start at 10x Phase 0.
+   - **In progress:** a client job that's already underway but has no `.10x/`. Follow [Joining a project in progress](#joining-a-project-in-progress).
+5. **Track.** Clients are mixed, so there's no default track: pick it from the brief or the existing site (playbook §2), and say why.
 6. **Skills.** If `scripts/check-skills.sh` reports any vendored skill (Emil's pack, `cutaway`) as missing, run `bash "<this plugin's root>/scripts/install-vendor.sh"`, then re-run the check.
 7. **Connection check** (playbook §1 rule 9).
    - Run `bash "<this skill's folder>/scripts/check-skills.sh"`.
    - Check each MCP the track needs: Vercel, built-in browser, chrome-devtools, Figma, motionsites, domain-aware-threejs, and Neon if there's data. Check Framer or Floot only if the ADR picks them.
    - Record the results in `.10x/status.md`. If something the track needs is missing, ask Nandan to connect it. Never silently substitute.
-8. Enter 10x Phase 0. The skills for each phase are in [skill-map.md](skill-map.md).
+8. Enter the starting phase: Phase 0 for a new client, the matched phase for a project in progress, or wherever `status.md` says for a resume. The skills for each phase are in [skill-map.md](skill-map.md).
+
+## Joining a project in progress
+
+For a client job that already has code, a design, a live site, or work agreed with the client, but no `.10x/`:
+
+1. **Get the folder.** Use the one Nandan named, and move the session into it if it's somewhere else. If there's no folder yet, only a live URL or a repo:
+   - Clone the repo into `~/dev/clients/<client-slug>/`.
+   - If there's only a URL and no code, it's a rebuild. Record the old site as a reference, and treat it as a new client in Phase 0.
+2. **Leave what works alone.** No scaffolding, no overwriting, no stack swap (playbook §1 rule 3).
+   - If there's no git, run `git init` and make a first commit of the current state before touching anything.
+   - If there's no private repo, create `client-<client-slug>`.
+3. **Run 10x's Discovery Protocol** (stack, structure, history, deploys). Mark everything you found `[DISCOVERED]`.
+   - Read any existing `CLAUDE.md`, plan or notes for facts only. sitecraft's rules govern.
+   - **Platforms you can't build in:** if the site lives on WordPress, Wix, Squarespace, Webflow or Shopify, and there's no connector you can drive, tell Nandan. Then stop, or offer a rebuild in code.
+4. **Find out what's already agreed.** Ask Nandan once, grouped, for only what the files don't show:
+   - the scope and price already agreed
+   - the revision rounds already used
+   - the deadline
+   - what the client has approved so far
+   - where it's hosted now, and in whose account
+   - Record the answers in `.10x/client/brief.md` and `.10x/client/quote.md`, marked `[AGREED EARLIER]`.
+   - **G1 is not re-run** for work already sold. G1 applies only to new scope.
+5. **Baseline the current state.** Before changing anything:
+   - Run `site-qa` on the current site (preview or live) to log the existing bugs.
+   - Run `site-critic` once against the agreed direction. If there's no recorded direction, infer it from the site and mark it `[DISCOVERED]`.
+   - Tell Nandan what you found, ranked, in one short report.
+6. **Match the phase** to what actually works, not what the old plan claimed:
+
+   | What exists | Start at |
+   |---|---|
+   | Agreed scope only, no design | Phase 2, Design |
+   | A design, little or no code | Phase 3, Planning |
+   | A partly built site | Phase 4, Build (finish the plan, then Phase 5) |
+   | A site that's built but untested, or has bugs | Phase 5, Verify |
+   | A finished site that isn't launched or handed over | Phase 6, Delivery |
+
+   Write the missing 10x state for the phases you skip, marked `[DISCOVERED]`. Write a light ADR for the stack you found.
+7. **Hosting already in the client's name** stays there. Skip the transfer for those items at G5, but list them in the handover anyway.
+8. **Gates** carry on from the matched phase, with the same rules: only G1 (new scope only) and G5 stop for Nandan.
 
 ## Client gates
 

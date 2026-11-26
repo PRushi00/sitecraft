@@ -19,13 +19,21 @@ In the Claude desktop app (the agents need its built-in browser), open a session
 
 > /sitecraft
 
-Add the brief or a client folder after the command if you have one, e.g. `/sitecraft ~/dev/clients/bakery`. Each client gets its own folder and private repo (`~/dev/clients/<slug>`, `client-<slug>`). The lead turns on Remote Control and keep-awake for the build.
+What to type:
+
+| | |
+|---|---|
+| `/sitecraft new` + the brief | A new client. Starts at the brief and quote. |
+| `/sitecraft in progress ~/path/to/project` | A client job already underway. It reads what exists, asks what's already agreed, tests the current site, and starts at the phase that matches what works. |
+| `/sitecraft` inside a client folder | Resumes from `.10x/status.md` |
+
+Each new client gets its own folder and private repo (`~/dev/clients/<slug>`, `client-<slug>`). The lead turns on Remote Control and keep-awake for the build. `/sitecraft:sitecraft` works too; `/sitecraft` is the short starter that `install-vendor.sh` installs.
 
 ## Install on a new machine
 
 ```bash
 git clone https://github.com/PRushi00/sitecraft ~/dev/sitecraft
-bash ~/dev/sitecraft/scripts/install-vendor.sh                  # Emil's pack + cutaway into ~/.claude/skills (never overwrites)
+bash ~/dev/sitecraft/scripts/install-vendor.sh                  # /sitecraft starter, Emil's pack and cutaway into ~/.claude/skills (never overwrites)
 claude plugin marketplace add ~/dev/sitecraft
 claude plugin install sitecraft@sitecraft
 bash ~/dev/sitecraft/skills/sitecraft/scripts/check-skills.sh  # every line should say ok
@@ -51,7 +59,8 @@ agents/                   site-critic, site-qa, site-bugfix
 vendor/
   emil-skills/            Emil Kowalski's pack, 18 skills plus his apple-design (MIT, see its LICENSE)
   cutaway/                Nyxera0x's cutaway, built on whaleyxbt/claude-motion (MIT; samples CC0)
-scripts/install-vendor.sh copies vendor/ into ~/.claude/skills
+starter/SKILL.md          the /sitecraft start command (a user skill, like /hackathon)
+scripts/install-vendor.sh copies starter/ and vendor/ into ~/.claude/skills
 DECISIONS.md              the decision log
 lessons.md                seed for ~/.claude/sitecraft/lessons.md (permanent, across clients)
 ```
