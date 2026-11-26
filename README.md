@@ -46,6 +46,12 @@ You'll also need:
 
 Figma, motionsites, domain-aware-threejs, Neon, and Framer or Floot are used when a project needs them.
 
+**Browsers and sign-ins.**
+- The agents use Claude's built-in browser for everything they click.
+- Your Opera GX, through the Opera connector, is used for real-browser render checks. Never Chrome.
+- At the start of a job, the lead asks you once to sign in to every site it needs, in the browser pane. The pane keeps those sessions, so later sessions only ask again if one expires.
+- `~/.claude/sitecraft/signins.md` lists which sites you're signed in to. It never holds passwords; Claude never types or stores them.
+
 ## Layout
 
 ```
