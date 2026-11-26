@@ -32,4 +32,5 @@ Which skills each 10x-Team phase loads for a client site. Load only what the tra
   - Astro, for a static content site.
   - Write the ADR even when the default wins.
 - **CMS.** Add one only if the client asked to edit content themselves, and quote it at G1. Otherwise there's none, and later changes are a new job.
+- **Cinematic prompt patterns (Track B/D).** `~/.claude/skills/domain-aware-threejs/prompts/` has 32 prompts from third-party packs, one file each. Study the closest one's structure, then write an original brief. Never paste one into client work, and never commit those files. They exist only on Nandan's machine.
 - **`animate-expo` and `write-swift`** are native-app skills. They're not used here.
