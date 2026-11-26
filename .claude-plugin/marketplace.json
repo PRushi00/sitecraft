@@ -1,0 +1,13 @@
+{
+  "name": "sitecraft",
+  "owner": { "name": "PRushi00" },
+  "description": "sitecraft: a client-website team for Claude Code.",
+  "plugins": [
+    {
+      "name": "sitecraft",
+      "source": "./",
+      "description": "Client-website team built on 10x-Team with a design and motion taste layer.",
+      "version": "0.1.0"
+    }
+  ]
+}
