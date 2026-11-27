@@ -9,7 +9,7 @@ Tick each item with evidence: a file, screenshot, URL or command output. Mark an
 - [ ] Every image, font, icon and video licensed for commercial use, and listed in the asset manifest
 
 ## Function
-- [ ] Every link, button and nav item works. No 404s from internal links.
+- [ ] `site-router`'s route map is complete and current: every link, button and nav item resolves to a real page. No 404s from internal links. Old URLs (redesign) 301 instead of 404.
 - [ ] Forms validate, show success and error states, and **deliver**: a test entry was received in the client's inbox or tool
 - [ ] Spam protection on forms (honeypot, BotID or rate limit)
 - [ ] 404 page designed. Redirects set up from the old site's URLs if this is a redesign.

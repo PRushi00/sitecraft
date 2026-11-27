@@ -9,7 +9,7 @@ A Claude Code team that builds websites for paying clients. It goes from the cli
   - Five gates. Only **G1 scope & quote** and **G5 launch & handover** wait for you; G2–G4 notify your phone and keep going.
   - 2 revision rounds, change requests for anything beyond them.
   - One build, then a full handover: no care plan, and later work is a new quote.
-- **Nothing is self-reviewed:** `site-critic` (design, fresh context), `site-qa` (testing; the only one that marks bugs VERIFIED) and `site-bugfix` (fixes).
+- **Nothing is self-reviewed:** `site-critic` (design, fresh context), `site-qa` (testing; the only one that marks bugs VERIFIED), `site-bugfix` (fixes) and `site-router` (owns navigation end to end — the route map, every link, redirects from old URLs).
 
 Why each rule exists: [DECISIONS.md](DECISIONS.md).
 
@@ -61,7 +61,7 @@ skills/sitecraft/
   skill-map.md            10x phase → roles → skills → agents/MCPs → state files
   templates/              client-brief (questionnaire), launch-checklist, handover (client-facing)
   scripts/                check-skills.sh (connection check), test-check-skills.sh
-agents/                   site-critic, site-qa, site-bugfix
+agents/                   site-critic, site-qa, site-bugfix, site-router
 vendor/
   emil-skills/            Emil Kowalski's pack, 18 skills plus his apple-design (MIT, see its LICENSE)
   cutaway/                Nyxera0x's cutaway, built on whaleyxbt/claude-motion (MIT; samples CC0)

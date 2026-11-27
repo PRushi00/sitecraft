@@ -15,7 +15,7 @@ sitecraft is a thin layer. It owns nothing that another skill already does well:
 | Craft | `claude-build-playbook`, as written | Design direction (§4), medium (§5), assets (§9), build, security and launch basics (§10), targets (§11), critique (§12), verification and benchmark (§13), handover content (§16) |
 | Taste | the skills in [skill-map.md](skill-map.md), loaded per phase | How it looks and moves |
 | Client | this file | Gates, quote, change requests, handover, lessons |
-| Independent checks | agents `site-critic` (design), `site-qa` (testing, the only one that marks bugs VERIFIED), `site-bugfix` (fixes) | Nothing is graded by the session that built it |
+| Independent checks | agents `site-critic` (design), `site-qa` (testing, the only one that marks bugs VERIFIED), `site-bugfix` (fixes), `site-router` (navigation) | Nothing is graded by the session that built it |
 
 Why each decision was made: [DECISIONS.md](../../DECISIONS.md).
 
@@ -36,7 +36,8 @@ Why each decision was made: [DECISIONS.md](../../DECISIONS.md).
 - **SRE for a client site** means: uptime check, form-delivery check, analytics, and error monitoring when there is a backend. No SLO paperwork. It's set up in the client's accounts, because they run the site after handover.
 - **Nothing is self-reviewed.** 10x switches roles inside one session, which means the builder would grade its own work. So:
   - Every design critique round goes to `site-critic` (playbook §12). Give it only the preview URL, the approved spec and DESIGN.md, and the round number. Never give it the builder's reasoning.
-  - 10x's Phase 5 QA role is played by `site-qa`, and every bug it logs goes to `site-bugfix`. Material `site-critic` defects become bugs in the same log.
+  - 10x's Phase 5 QA role is played by `site-qa`, and every bug it logs goes to `site-bugfix` — except navigation bugs (broken or wrong links, missing redirects, dead CTAs), which go to `site-router` instead. Material `site-critic` defects become bugs in the same log, routed the same way.
+  - **Navigation and routing belong to `site-router`, end to end.** It lays out the full route map in Phase 3, before any page is built, wires every link as pages are added in Phase 4, and audits every click itself before G3, G4 and G5. No nav item, footer link, breadcrumb or CTA ships as a placeholder `#`. See [Navigation](#navigation).
   - Only one agent drives the browser at a time; you decide which.
 - **Autonomy.** Before G1 is approved: GATED. After G1: AUTONOMOUS all the way to G5 (playbook §1.5). Log each decision in `.10x/decisions/`, and never ask permission for routine work: installs from official registries, config, commits, pushes to private repos, preview deploys, retries, choosing between options.
 - **Never use Nandan as the test harness.** Verify in your own browser. The routes are in [Browser access and sign-ins](#browser-access-and-sign-ins): the built-in browser first, then Nandan's Opera GX for real-browser render checks. Never Chrome. Never ask Nandan to reload, look, or send screenshots.
@@ -146,6 +147,16 @@ If the client's feedback arrives later, Nandan relays it and you fold it in as a
   - Confirm the production site still works from the client's accounts.
   - Then remove Nandan's access only if the client asks; it's their choice.
   - Nandan keeps a private archive of the repo unless the quote says otherwise.
+
+## Navigation
+
+Call `site-router` three times in every job:
+
+1. **Phase 3, Planning** — before any page is built, so frontend has a real contract for where every nav item, footer link, and CTA leads. Treat its route map (`.10x/routes.md`) as EM's task breakdown treats the API contract: nothing in the design gets built against a destination that isn't in the map.
+2. **Phase 4, Build** — whenever frontend adds a page, section, or CTA, so the map and the real link land in the same commit.
+3. **Before G3, G4 and G5** — to click through the whole site itself and compare it against the map, before `site-qa`'s own pass.
+
+For a redesign, hand `site-router` the old site's URL list (from the Discovery Protocol or `site-qa`'s baseline) so it can set up redirects instead of letting old links 404.
 
 ## Browser access and sign-ins
 
