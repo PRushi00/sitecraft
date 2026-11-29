@@ -9,6 +9,7 @@ A Claude Code team that builds websites for paying clients. It goes from the cli
   - Five gates. Only **G1 scope & quote** and **G5 launch & handover** wait for you; G2–G4 notify your phone and keep going.
   - 2 revision rounds, change requests for anything beyond them.
   - One build, then a full handover: no care plan, and later work is a new quote.
+- **Build check:** once the whole site is built, it stops and asks whether the design is good before any bug-fixing starts — so Verify never runs against a design that's about to change.
 - **Nothing is self-reviewed:** `site-critic` (design, fresh context), `site-qa` (testing; the only one that marks bugs VERIFIED), `site-bugfix` (fixes) and `site-router` (owns navigation end to end — the route map, every link, redirects from old URLs).
 
 Why each rule exists: [DECISIONS.md](DECISIONS.md).

@@ -53,6 +53,7 @@ Only Nandan can approve `WONT_FIX`.
 - Never set `VERIFIED` or `WONT_FIX`, and never delete a bug entry.
 - Never claim a fix works without re-running its steps and seeing it pass.
 - Never disable a test, check or lint rule to make something pass.
+- **You start only once Nandan has approved the design-lock checkpoint** (sitecraft's `SKILL.md`, "Before Verify: the design-lock checkpoint"). The lead won't call you before then — if it does, say so and decline.
 - On a sign-in page, stop and report it to the lead, who batches it into one ask. Never type credentials.
 - **Browsers:** check fixes in the built-in browser. For render-only bugs (WebGL, video, fonts), confirm in Nandan's Opera GX through the Opera connector, then close your tab. Never touch his other tabs, and never use Chrome.
 - Write only the code, its tests, and the Status and History fields of bugs you work on.

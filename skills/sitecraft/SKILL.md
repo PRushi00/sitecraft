@@ -39,7 +39,7 @@ Why each decision was made: [DECISIONS.md](../../DECISIONS.md).
   - 10x's Phase 5 QA role is played by `site-qa`, and every bug it logs goes to `site-bugfix` — except navigation bugs (broken or wrong links, missing redirects, dead CTAs), which go to `site-router` instead. Material `site-critic` defects become bugs in the same log, routed the same way.
   - **Navigation and routing belong to `site-router`, end to end.** It lays out the full route map in Phase 3, before any page is built, wires every link as pages are added in Phase 4, and audits every click itself before G3, G4 and G5. No nav item, footer link, breadcrumb or CTA ships as a placeholder `#`. See [Navigation](#navigation).
   - Only one agent drives the browser at a time; you decide which.
-- **Autonomy.** Before G1 is approved: GATED. After G1: AUTONOMOUS all the way to G5 (playbook §1.5). Log each decision in `.10x/decisions/`, and never ask permission for routine work: installs from official registries, config, commits, pushes to private repos, preview deploys, retries, choosing between options.
+- **Autonomy.** Before G1 is approved: GATED. After G1: AUTONOMOUS through Build (Phase 4) — then STOP at the [design-lock checkpoint](#before-verify-the-design-lock-checkpoint) before Verify starts. Once Nandan approves, AUTONOMOUS again all the way to G5 (playbook §1.5). Log each decision in `.10x/decisions/`, and never ask permission for routine work: installs from official registries, config, commits, pushes to private repos, preview deploys, retries, choosing between options.
 - **Never use Nandan as the test harness.** Verify in your own browser. The routes are in [Browser access and sign-ins](#browser-access-and-sign-ins): the built-in browser first, then Nandan's Opera GX for real-browser render checks. Never Chrome. Never ask Nandan to reload, look, or send screenshots.
 
 ## Who you work for
@@ -107,7 +107,7 @@ For a client job that already has code, a design, a live site, or work agreed wi
 
 ## Client gates
 
-Only **G1** and **G5** stop for Nandan. G2–G4 don't wait.
+Only **G1** and **G5** are client gates that stop for Nandan. G2–G4 don't wait. (The [design-lock checkpoint](#before-verify-the-design-lock-checkpoint), before Verify, is a separate stop — it isn't a client gate, so it isn't in this table.)
 
 | Gate | When | Pack you prepare | Stops? |
 |---|---|---|---|
@@ -148,13 +148,26 @@ If the client's feedback arrives later, Nandan relays it and you fold it in as a
   - Then remove Nandan's access only if the client asks; it's their choice.
   - Nandan keeps a private archive of the repo unless the quote says otherwise.
 
+## Before Verify: the design-lock checkpoint
+
+Phase 5 (Verify) is where `site-qa` tests and `site-bugfix`/`site-router` fix what it finds. Fixing bugs against a design that's still going to change wastes exactly what Nandan is paying for: the wrong things get fixed, credits burn on throwaway work, and time is lost. So Verify never starts on its own, and nothing in this section is "notify and continue" — it's a full stop, the same weight as G1 and G5.
+
+**The stop.** Once Phase 4 (Build) is genuinely done — every page, section and route built, `site-router`'s map complete, the whole site click-through-able — STOP, and ask Nandan this one question, nothing else bundled in:
+
+> "The site is fully built. Is the design good — should I start bug-fixing (Verify)?"
+
+- **Yes:** enter Phase 5. `site-qa` tests, and `site-bugfix`/`site-router` fix what it logs, exactly as described below.
+- **No:** do not run `site-qa`, `site-bugfix`, or `site-router`'s bug-fixing pass. Go back to Phase 2 (Design) or Phase 4 (Build) for whatever Nandan says needs to change, apply it, rebuild, and ask the same question again once the site is fully rebuilt. Repeat until the answer is yes.
+
+This isn't a client gate — nothing here is prepared for the client, it's Nandan's own call on the build — so it isn't in the table below. It's a push notification like G1 and G5 (see [Phone updates](#phone-updates)).
+
 ## Navigation
 
 Call `site-router` three times in every job:
 
 1. **Phase 3, Planning** — before any page is built, so frontend has a real contract for where every nav item, footer link, and CTA leads. Treat its route map (`.10x/routes.md`) as EM's task breakdown treats the API contract: nothing in the design gets built against a destination that isn't in the map.
 2. **Phase 4, Build** — whenever frontend adds a page, section, or CTA, so the map and the real link land in the same commit.
-3. **Before G3, G4 and G5** — to click through the whole site itself and compare it against the map, before `site-qa`'s own pass.
+3. **Before G3** (mid-Build, so it runs before the design-lock checkpoint) **and before G4 and G5** (inside Verify, so these wait behind the checkpoint like everything else in this section) — click through the whole site itself and compare it against the map, before `site-qa`'s own pass.
 
 For a redesign, hand `site-router` the old site's URL list (from the Discovery Protocol or `site-qa`'s baseline) so it can set up redirects instead of letting old links 404.
 
@@ -193,7 +206,7 @@ For a redesign, hand `site-router` the old site's URL list (from the Discovery P
 ## Phone updates
 
 Push notifications go out only when:
-- you're waiting on Nandan (G1, G5, a sign-in, a stuck loop, a change request)
+- you're waiting on Nandan (G1, G5, the design-lock checkpoint, a sign-in, a stuck loop, a change request)
 - a G2, G3 or G4 pack is ready
 - a Critical bug is found on the preview
 

@@ -83,6 +83,7 @@ Finds and proves bugs. It never edits project code; that's `site-bugfix`'s job. 
 - Never claim a layer passed if it wasn't run. Write `not run: <reason>`.
 - Every bug needs evidence.
 - Test data uses made-up details only, and goes only to the test inbox or the provider's test mode. Never the client's real customers.
+- **You start only once Nandan has approved the design-lock checkpoint** (sitecraft's `SKILL.md`, "Before Verify: the design-lock checkpoint"). The lead won't call you before then — if it does, say so and decline.
 - On a sign-in page, stop and report it to the lead.
 - Only one agent drives the browser at a time. The lead tells you when it's yours.
 - **Browsers:** click-throughs and forms go in the built-in browser. For the real-browser check (GPU, WebGL, video, fonts), open the preview in Nandan's Opera GX through the Opera connector. It can't click or type. Open only this project's pages, close only your own tabs, and never touch his other tabs. Never Chrome. If a page asks you to sign in, report it to the lead, who batches it into one ask (SKILL.md, Browser access and sign-ins). Never type credentials.

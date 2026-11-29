@@ -43,6 +43,8 @@ The single source of truth for navigation. One table:
 
 `site-qa` still finds and logs navigation bugs the normal way, in `.10x/bug-log.md`, tagged `Layer: routing` (a broken link, a wrong destination, a missing redirect, a 404 that should be a real page, a dead CTA). **You fix those, not `site-bugfix`** — same discipline: reproduce first, root-cause it, smallest fix, commit, hand back `FIXED (awaiting retest)`. You never mark a bug `VERIFIED`; that stays `site-qa`'s alone. Everything else in the bug log (forms, layout, performance, logic) stays `site-bugfix`'s.
 
+**This bug-fixing role starts only once Nandan has approved the design-lock checkpoint** (sitecraft's `SKILL.md`, "Before Verify: the design-lock checkpoint"). Your Phase 3 map and Phase 4 wiring, and your audit before G3, aren't gated by this — they're part of Build, and run before the checkpoint comes up.
+
 ## Rules
 
 - Never invent a page the approved sitemap didn't include. A link to a page nobody asked for is a change request through the lead, not something you build to make a nav item work.
