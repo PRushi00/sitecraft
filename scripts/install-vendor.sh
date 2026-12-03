@@ -7,7 +7,8 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 dest="$HOME/.claude/skills"
 mkdir -p "$dest"
 for src in "$root"/vendor/emil-skills/*/ "$root/vendor/cutaway/" \
-           "$root"/vendor/open-seo/*/ "$root"/vendor/scrapling/*/ "$root"/vendor/marketingskills/*/; do
+           "$root"/vendor/open-seo/*/ "$root"/vendor/scrapling/*/ "$root"/vendor/marketingskills/*/ \
+           "$root"/vendor/claudedesignskills/*/ "$root"/vendor/ui-ux-pro-max/*/ "$root"/vendor/unslop/*/; do
   name="$(basename "$src")"
   if [ -e "$dest/$name" ]; then echo "skip     $name (already installed)"
   else cp -r "$src" "$dest/$name"; echo "install  $name"; fi

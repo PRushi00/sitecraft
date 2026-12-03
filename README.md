@@ -69,6 +69,15 @@ vendor/
   open-seo/               12 end-user OpenSEO skills (MIT); needs the openseo MCP, sign-in + credits
   scrapling/              scrapling-official, Scrapling's agent skill (BSD-3); needs python3 + pip/uv
   marketingskills/        19 of Corey Haines' 52 skills (MIT) — the ones a one-time build uses
+  claudedesignskills/     15 skills with no local equivalent (R3F, Babylon.js, PlayCanvas, A-Frame,
+                           Pixi.js, anime.js, Barba, AOS, react-spring, Rive, Spline, Substance 3D,
+                           Blender pipeline, animated-component-libraries, web3d-integration-patterns)
+                           (MIT). threejs-webgl, gsap-scrolltrigger and locomotive-scroll skipped —
+                           true duplicates of skills already here.
+  ui-ux-pro-max/           its core skill + 18 data files: a searchable palette/typography/UX-guideline
+                           lookup (MIT). design/brand/design-system/ui-styling sub-skills skipped.
+  unslop/                 Damir Sokolovsky's visual-slop fixer, for a site that already looks
+                           AI-generated (CC BY 4.0 — keep the credit in any copy or adaptation)
 starter/SKILL.md          the /sitecraft start command (a user skill, like /hackathon)
 scripts/install-vendor.sh copies starter/ and vendor/ into ~/.claude/skills
 DECISIONS.md              the decision log
@@ -81,10 +90,6 @@ Per-machine files, not in this repo:
 - `~/.claude/sitecraft/lessons.md`
 - `~/.claude/sitecraft/rate-card.md`: your prices. The lead asks for them on the first quote.
 
-## Pending approval, not yet installed
-
-`claudedesignskills`, `ui-ux-pro-max` and `unslop` overlap skills already here. They're compared sub-domain by sub-domain in a chat report, not merged automatically. The extracted packs are at `~/.claude/backups/skill-packs-20261203/` until Nandan decides.
-
 ## Credits
 
 - Emil Kowalski's skills pack (aiforui.dev), MIT.
@@ -93,3 +98,7 @@ Per-machine files, not in this repo:
 - OpenSEO by Ben Senescu, MIT. Its skills are a client to the hosted `app.openseo.so` MCP.
 - Scrapling by Karim Shoair, BSD-3.
 - marketingskills by Corey Haines, MIT.
+- The 15 new claudedesignskills skills (Claude Design Skillstack), MIT.
+- ui-ux-pro-max (Next Level Builder), MIT.
+- unslop by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0 — its credit must travel with any copy or adaptation.
+- The Sanzo Wada color-combination reference (`~/.claude/skills/design-loop/references/`) is the `mattdesl/dictionary-of-colour-combinations` dataset, MIT, built on digitization by Dain M. Blodorn Kim.
