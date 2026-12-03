@@ -8,20 +8,22 @@ Which skills each 10x-Team phase loads for a client site. Load only what the tra
 
 | 10x phase | Roles | Skills | MCPs / agents | Writes |
 |---|---|---|---|---|
-| 0 Brainstorm | all | `be-ambitious`, `10x-team`, `claude-build-playbook`, `pitch-psychologist` (the visitor's objections and what convinces them; feeds the copy and the hero) | none | specs/, client/brief.md |
-| 1 Strategy | CTO, PM | `competitive-brief` (2–4 competitor sites), `seo` (page and keyword map), `proposal-builder` (quote draft) | firecrawl (competitor pages) | cto/, product-manager/ (sitemap, content inventory, success metric), client/quote.md |
+| 0 Brainstorm | all | `be-ambitious`, `10x-team`, `claude-build-playbook`, `pitch-psychologist` (the visitor's objections and what convinces them; feeds the copy and the hero), `customer-research` | none | specs/, client/brief.md |
+| 1 Strategy | CTO, PM | `competitive-brief`, `competitor-profiling`, `competitors` (comparison/alternative pages, if the client wants them), `content-strategy`, `seo` (page and keyword map), `ai-seo` (AI-answer visibility), `proposal-builder` (quote draft) | firecrawl (competitor pages; `scrapling-official` as its fallback when a competitor site blocks a plain fetch) | cto/, product-manager/ (sitemap, content inventory, success metric), client/quote.md |
+| 1 Strategy: OpenSEO (opt-in, needs its own MCP) | CTO, PM | `keyword-research`, `keyword-clustering`, `competitive-landscape`, `competitor-analysis`, `local-seo`, `ai-prompt-research`, `ai-visibility-audit`, `seo-project-setup`, `seo-coach` | openseo MCP (sign-in + credits) | product-manager/ |
 | 2 Design | Architect, Staff | `hallmark`, `apple-design`, `taste`, `emil-design-eng`, `design-teardown`, `design-reference`, `motionsites-web-builder`, `pick-ui-library`, `figma-generate-design`, `figma-use` | motionsites, Figma, A1 Gallery (sign-in) | adrs/ (stack, medium, CMS), architect/, tokens file |
-| 3 Planning | EM, Senior | `archify` (only for sites with a backend) | site-router agent (lays out the full route map before build) | engineering-manager/ (tasks, highest-risk slice first), asset manifest, routes.md |
+| 3 Planning | EM, Senior | `archify` (only for sites with a backend), `site-architecture` (feeds the route map; doesn't replace it) | site-router agent (lays out the full route map before build) | engineering-manager/ (tasks, highest-risk slice first), asset manifest, routes.md |
 | 4 Build: code | SDE, Senior | `ponytail`, `react-best-practices`, `nextjs-turbopack`, `typescript-patterns`, `tdd-workflow` (logic only) | Vercel (preview) | sde/ |
 | 4 Build: motion | SDE | `animate`, `choreograph`, `gestures`, `mobile-native`, `animation-vocabulary`, `gsap-scrolltrigger`, `gsap-react`, `ask-sonner` (only if toasts) | none | sde/ |
 | 4 Build: 3D/scroll (Track B/D only) | SDE | `domain-aware-threejs`, `threejs-fundamentals`, `threejs-animation`, `threejs-interaction`, `threejs-loaders`, `threejs-postprocessing`, `threejs-shaders`, `shaders`, `scroll-craft`, `scroll-cinematic`, `scroll-film-studio` | domain-aware-threejs | sde/ |
 | 4 Build: add-on (opt-in) | SDE | `cutaway` | none | sde/ |
-| 4 Build: content | SDE, PM | `slopmonster`, `ux-copy`, `prototype` (when the client must choose between 2–3 versions of a section) | none | sde/ |
+| 4 Build: content | SDE, PM | `slopmonster`, `ux-copy`, `prototype` (when the client must choose between 2–3 versions of a section), `copywriting`, `copy-editing`, `cro`, `offers`, `pricing`, `popups`, `signup`, `marketing-psychology`, `schema` (structured data), `programmatic-seo` (only if the client wants location/template pages at scale), `image` (marketing asset prep, alongside playbook §9) | none | sde/ |
 | 4 Build: navigation | SDE | — | site-router agent (wires every new link, updates routes.md, in the same commit) | sde/, routes.md |
 | 4 Build: data (only with a backend) | DBA, Security | `dba`, `security-engineer`, `security-review` | Neon | dba/, security/ |
 | 5 Verify: design | QA | `design-loop`, `design-critique`, `review-animations`, `find-animation-opportunities`, `remove-animations`, `improve-animations`, `animation-performance` | site-critic agent | reviews/ (critic rounds) |
 | 5 Verify: function | QA, Security | `break-ui`, `browser-qa`, `verification-loop`, `frontend-a11y`, `accessibility-review`, `seo`, `security-review` | site-qa agent (tests, marks VERIFIED), site-bugfix agent (fixes), site-router agent (audits and fixes navigation bugs); built-in browser, chrome-devtools, Vercel | qa/, security/, reviews/, bug-log.md, routes.md |
-| 6 Delivery | DevOps, SRE | `deploy`, `domains`, `env`, `documentation` | Vercel | devops/, sre/, client/handover.md |
+| 5 Verify: SEO (opt-in) | QA | `openseo-seo-audit`, `seo-report` | openseo MCP (sign-in + credits) | qa/ |
+| 6 Delivery | DevOps, SRE | `deploy`, `domains`, `env`, `documentation`, `analytics`, `conversion-tracking` | Vercel | devops/, sre/, client/handover.md |
 | Close | all | `learn-taste` | none | DESIGN.md, lessons |
 
 ## Rules for using them
@@ -36,3 +38,6 @@ Which skills each 10x-Team phase loads for a client site. Load only what the tra
 - **Cinematic prompt patterns (Track B/D).** `~/.claude/skills/domain-aware-threejs/prompts/` has 32 prompts from third-party packs, one file each. Study the closest one's structure, then write an original brief. Never paste one into client work, and never commit those files. They exist only on Nandan's machine.
 - **`animate-expo` and `write-swift`** are native-app skills. They're not used here.
 - **Navigation is `site-router`'s job alone.** No agent wires a link the map doesn't define, and no page ships that isn't in the map.
+- **marketingskills is 19 of its 52 skills,** the ones that feed a one-time site build (copy, pricing, conversion, on-site SEO) rather than ongoing campaigns a care plan would cover (ads, cold-email, churn-prevention, social, and 29 others). The full pack is still in `~/dev/sitecraft/vendor/marketingskills/` if a job needs more.
+- **open-seo's skills need the openseo MCP** (sign-in, and credits for crawl/SERP calls — same connection check as any other paid MCP, always ask first). Its own `seo-audit` is vendored as `openseo-seo-audit` so it doesn't collide with the installed `marketing:seo-audit` plugin skill. Only its 12 end-user skills are vendored; its repo's own dev-tooling skills (release notes, PR helpers) aren't.
+- **`scrapling-official`** needs `python3` and `pip`/`uv` the first time. It's the fallback when firecrawl can't reach a competitor's page (anti-bot protection), not the default research path.

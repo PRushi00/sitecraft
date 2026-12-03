@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
-# Copies the vendored skill packs (Emil Kowalski's pack, cutaway) and the /sitecraft start command into ~/.claude/skills.
+# Copies the vendored skill packs (Emil Kowalski's pack, cutaway, open-seo, Scrapling, the
+# marketingskills subset) and the /sitecraft start command into ~/.claude/skills.
 # Never overwrites: a skill that already exists is skipped, so local edits survive.
 set -eu
 root="$(cd "$(dirname "$0")/.." && pwd)"
 dest="$HOME/.claude/skills"
 mkdir -p "$dest"
-for src in "$root"/vendor/emil-skills/*/ "$root/vendor/cutaway/"; do
+for src in "$root"/vendor/emil-skills/*/ "$root/vendor/cutaway/" \
+           "$root"/vendor/open-seo/*/ "$root"/vendor/scrapling/*/ "$root"/vendor/marketingskills/*/; do
   name="$(basename "$src")"
   if [ -e "$dest/$name" ]; then echo "skip     $name (already installed)"
   else cp -r "$src" "$dest/$name"; echo "install  $name"; fi

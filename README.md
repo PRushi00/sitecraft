@@ -66,6 +66,9 @@ agents/                   site-critic, site-qa, site-bugfix, site-router
 vendor/
   emil-skills/            Emil Kowalski's pack, 18 skills plus his apple-design (MIT, see its LICENSE)
   cutaway/                Nyxera0x's cutaway, built on whaleyxbt/claude-motion (MIT; samples CC0)
+  open-seo/               12 end-user OpenSEO skills (MIT); needs the openseo MCP, sign-in + credits
+  scrapling/              scrapling-official, Scrapling's agent skill (BSD-3); needs python3 + pip/uv
+  marketingskills/        19 of Corey Haines' 52 skills (MIT) — the ones a one-time build uses
 starter/SKILL.md          the /sitecraft start command (a user skill, like /hackathon)
 scripts/install-vendor.sh copies starter/ and vendor/ into ~/.claude/skills
 DECISIONS.md              the decision log
@@ -78,8 +81,15 @@ Per-machine files, not in this repo:
 - `~/.claude/sitecraft/lessons.md`
 - `~/.claude/sitecraft/rate-card.md`: your prices. The lead asks for them on the first quote.
 
+## Pending approval, not yet installed
+
+`claudedesignskills`, `ui-ux-pro-max` and `unslop` overlap skills already here. They're compared sub-domain by sub-domain in a chat report, not merged automatically. The extracted packs are at `~/.claude/backups/skill-packs-20261203/` until Nandan decides.
+
 ## Credits
 
 - Emil Kowalski's skills pack (aiforui.dev), MIT.
 - cutaway by Nyxera0x, built on whaleyxbt/claude-motion, MIT. Its sound samples are CC0, listed in `vendor/cutaway/sfx/samples/SOURCES.md`.
 - 10x-Team by Md Rizabul, MIT. It's installed as its own plugin, not vendored.
+- OpenSEO by Ben Senescu, MIT. Its skills are a client to the hosted `app.openseo.so` MCP.
+- Scrapling by Karim Shoair, BSD-3.
+- marketingskills by Corey Haines, MIT.
