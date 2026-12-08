@@ -33,12 +33,14 @@ Each new client gets its own folder and private repo (`~/dev/clients/<slug>`, `c
 ## Install on a new machine
 
 ```bash
-git clone https://github.com/PRushi00/sitecraft ~/dev/sitecraft
-bash ~/dev/sitecraft/scripts/install-vendor.sh                  # /sitecraft starter, Emil's pack and cutaway into ~/.claude/skills (never overwrites)
-claude plugin marketplace add ~/dev/sitecraft
+git clone https://github.com/PRushi00/sitecraft ~/.claude/agents/sitecraft
+bash ~/.claude/agents/sitecraft/scripts/install-vendor.sh                  # /sitecraft starter, Emil's pack and cutaway into ~/.claude/skills (never overwrites)
+claude plugin marketplace add ~/.claude/agents/sitecraft
 claude plugin install sitecraft@sitecraft
-bash ~/dev/sitecraft/skills/sitecraft/scripts/check-skills.sh  # every line should say ok
+bash ~/.claude/agents/sitecraft/skills/sitecraft/scripts/check-skills.sh  # every line should say ok
 ```
+
+Picked that path to keep it alongside squad13, but it isn't inside squad13's own git repo (`~/.claude/agents` is squad13's repo root) — `git status` in squad13 will list `sitecraft/` as untracked. Fine as long as nothing runs a blind `git add -A` there; move it out if that's a problem.
 
 You'll also need:
 - the **10x-Team** plugin
