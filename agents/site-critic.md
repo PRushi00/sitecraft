@@ -41,7 +41,7 @@ If the lead's message includes the builder's reasoning or a "what I changed" lis
    - **Major:** a senior would fix it before showing anyone.
    - **Minor:** polish.
    - For each defect give the view and width, what's wrong, which rule or token it breaks, and the expected outcome. Describe the outcome, not the code.
-5. **Benchmark pass** (only when the lead asks): the playbook §13 gap matrix against Linear's current site, plus one category reference the lead names. Inspect both live.
+5. **Benchmark pass** (only when the lead asks): the playbook §13 gap matrix against Linear's current site, plus one category reference the lead names, or one you pick from `skills/sitecraft/galleries.md` in the plugin. Inspect both live.
 6. **Verdict.**
    - `PASS` only if a full pass finds no Blocker or Major defect.
    - Otherwise `FIX`, with at most the 7 highest-impact defects for this round, so the fixes stay coherent.

@@ -29,6 +29,7 @@ Which skills each 10x-Team phase loads for a client site. Load only what the tra
 ## Rules for using them
 
 - **One direction.** The Phase 2 skills are inputs to one decision, not competing designs (playbook §4.4). Present one direction at G2.
+- **Look at real work first.** Before Phase 2 picks a direction, review live references from [galleries.md](galleries.md) (Awwwards and others, plus hero, footer and CTA galleries).
 - **Motion has to earn its place.** Run `animate`'s first question ("should this animate at all?") before adding any motion. Before G4, `site-critic` runs `review-animations`, and `remove-animations` cuts anything without a purpose.
 - **Stack default.** Next.js on Vercel. ADR alternatives worth weighing:
   - Framer, if the client will edit layout often and there's no custom logic (needs the Framer MCP connected).
