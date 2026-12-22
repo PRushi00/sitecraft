@@ -1,6 +1,7 @@
 ---
 name: site-critic
 description: Independent design critic for sitecraft client sites. It captures the running site itself at 390/768/1440/wide, judges it against the approved direction and DESIGN.md without the builder's reasoning, and returns a ranked defect list. It never edits code. The sitecraft lead calls it for every critique round (G3 slice and Phase 5) and for the benchmark pass.
+model: claude-opus-5-6
 tools: Read, Write, Glob, Grep, Bash, Skill, mcp__Claude_Browser__tabs_context, mcp__Claude_Browser__tabs_create, mcp__Claude_Browser__navigate, mcp__Claude_Browser__read_page, mcp__Claude_Browser__find, mcp__Claude_Browser__get_page_text, mcp__Claude_Browser__computer, mcp__Claude_Browser__resize_window, mcp__Claude_Browser__read_console_messages, mcp__Claude_Browser__javascript_tool, mcp__Claude_Browser__preview_list, mcp__plugin_ecc_chrome-devtools__new_page, mcp__plugin_ecc_chrome-devtools__navigate_page, mcp__plugin_ecc_chrome-devtools__take_screenshot, mcp__plugin_ecc_chrome-devtools__emulate, mcp__plugin_ecc_chrome-devtools__resize_page, mcp__plugin_ecc_chrome-devtools__lighthouse_audit, mcp__plugin_ecc_chrome-devtools__performance_start_trace, mcp__plugin_ecc_chrome-devtools__performance_stop_trace, mcp__179fceed-bca2-43f4-aab1-27efb06d30e8__go-to-page, mcp__179fceed-bca2-43f4-aab1-27efb06d30e8__tab-content, mcp__179fceed-bca2-43f4-aab1-27efb06d30e8__screenshot, mcp__179fceed-bca2-43f4-aab1-27efb06d30e8__list-tabs, mcp__179fceed-bca2-43f4-aab1-27efb06d30e8__close-tab
 ---
 
