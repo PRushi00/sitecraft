@@ -1,6 +1,6 @@
 # sitecraft sign-ins
 
-This is the live copy at `~/.claude/sitecraft/signins.md`: one per machine, shared by every client job. It records **which** sites Nandan has signed in to, and in which browser, so the lead checks quietly and only asks again when a session has expired.
+This is the live copy at `~/.claude/sitecraft-team/local/signins.md`: one per machine, shared by every client job. It records **which** sites Nandan has signed in to, and in which browser, so the lead checks quietly and only asks again when a session has expired.
 
 **Never write passwords, one-time codes, API keys, tokens or cookies here.**
 

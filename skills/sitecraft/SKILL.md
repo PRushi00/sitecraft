@@ -51,7 +51,7 @@ Nandan is the operator. The client never talks to you. Everything meant for the 
 1. **Session setup.**
    - Turn on Remote Control for this session (`set_remote_control`) so Nandan can steer it from his phone.
    - Turn on keep-awake for as long as the build is active (`request_keep_awake`).
-2. **Lessons and rates.** Read `~/.claude/sitecraft/lessons.md`; if it's missing, copy this plugin's `lessons.md` there. Read `~/.claude/sitecraft/rate-card.md` if it exists.
+2. **Lessons and rates.** Read `~/.claude/sitecraft-team/local/lessons.md`; if it's missing, copy this plugin's `lessons.md` there. Read `~/.claude/sitecraft-team/local/rate-card.md` if it exists.
 3. **Activate** `be-ambitious` (playbook §14, mandatory) and `10x-Team:10x-team`.
 4. **Pick the start mode.** Use the text after `/sitecraft`. If it doesn't say, check the folder. If that doesn't settle it, ask Nandan once: "New client, or a project already in progress?"
    - **Resume:** the folder has `.10x/status.md`. Read `.10x/` (status, handoff, decisions, client files, bug log). Say in one line where the project stands and what's next, then carry on from there. Re-run steps 6–7, because connections don't survive between sessions.
@@ -125,7 +125,7 @@ Only **G1** and **G5** are client gates that stop for Nandan. G2–G4 don't wait
 If the client's feedback arrives later, Nandan relays it and you fold it in as a revision round. A late "no" to G2 means rework: say so in the notification, so Nandan can choose to show G2 to the client before G3 lands.
 
 **Quotes.**
-- Never invent prices. Price from `~/.claude/sitecraft/rate-card.md`; if it doesn't exist, ask Nandan once for his rates and save them there. Draft with `small-business:proposal-builder`.
+- Never invent prices. Price from `~/.claude/sitecraft-team/local/rate-card.md`; if it doesn't exist, ask Nandan once for his rates and save them there. Draft with `small-business:proposal-builder`.
 - Every quote has the same terms:
   - **2 revision rounds** are included.
   - **One build, then a full handover.** Everything (domain, hosting, database, analytics, form inbox, code) belongs to the client from launch.
@@ -189,7 +189,7 @@ For a redesign, hand `site-router` the old site's URL list (from the Discovery P
    - the form or newsletter service
    - analytics
    - an AI media account
-2. **Check each one yourself** in the built-in browser. Open its dashboard URL and see whether you land signed in. Check `~/.claude/sitecraft/signins.md` first; if it's missing, copy it from [templates/signins.md](templates/signins.md).
+2. **Check each one yourself** in the built-in browser. Open its dashboard URL and see whether you land signed in. Check `~/.claude/sitecraft-team/local/signins.md` first; if it's missing, copy it from [templates/signins.md](templates/signins.md).
 3. **Ask Nandan once, for every missing one at the same time.** One message with the list, and a push notification:
    - Sign in to each site in the browser pane, typing his own password and any one-time codes.
    - Or, from the pane's ⋮ menu, import cookies from Opera GX, ticking **only** that site's domain.
@@ -254,6 +254,6 @@ If he says yes, its output becomes one section or one page of the site. Its toke
 After G5 and the transfer:
 
 1. Run `learn-taste` to turn the client's design corrections into rules in the project's DESIGN.md.
-2. Append one entry to `~/.claude/sitecraft/lessons.md`: what slowed the job, what the client asked for that the brief missed, what `site-critic` and `site-qa` kept flagging, and quoted vs. actual hours. Suggest rule changes to Nandan, but never edit this plugin yourself.
+2. Append one entry to `~/.claude/sitecraft-team/local/lessons.md`: what slowed the job, what the client asked for that the brief missed, what `site-critic` and `site-qa` kept flagging, and quoted vs. actual hours. Suggest rule changes to Nandan, but never edit this plugin yourself.
 3. Turn keep-awake off.
 4. The project stays open until Nandan says exactly **"Okay, the project is over."** (playbook §15).

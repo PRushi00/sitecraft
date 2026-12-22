@@ -53,7 +53,7 @@ Figma, motionsites, domain-aware-threejs, Neon, and Framer or Floot are used whe
 - The agents use Claude's built-in browser for everything they click.
 - Your Opera GX, through the Opera connector, is used for real-browser render checks. Never Chrome.
 - At the start of a job, the lead asks you once to sign in to every site it needs, in the browser pane. The pane keeps those sessions, so later sessions only ask again if one expires.
-- `~/.claude/sitecraft/signins.md` lists which sites you're signed in to. It never holds passwords; Claude never types or stores them.
+- `~/.claude/sitecraft-team/local/signins.md` lists which sites you're signed in to. It never holds passwords; Claude never types or stores them.
 
 ## Layout
 
@@ -83,14 +83,15 @@ vendor/
 starter/SKILL.md          the /sitecraft start command (a user skill, like /hackathon)
 scripts/install-vendor.sh copies starter/ and vendor/ into ~/.claude/skills
 DECISIONS.md              the decision log
-lessons.md                seed for ~/.claude/sitecraft/lessons.md (permanent, across clients)
+lessons.md                seed for local/lessons.md (permanent, across clients)
+local/                    per-machine runtime data, git-ignored (see local/README.md)
 ```
 
 `vendor/` isn't loaded as plugin skills, so nothing gets loaded twice. The installer puts the skills in `~/.claude/skills`.
 
-Per-machine files, not in this repo:
-- `~/.claude/sitecraft/lessons.md`
-- `~/.claude/sitecraft/rate-card.md`: your prices. The lead asks for them on the first quote.
+One repo, like squad13's. Its runtime data lives inside it at `local/` (`lessons.md`, `rate-card.md`, `signins.md`) but is git-ignored, so it's on this machine only and never reaches GitHub:
+- `local/lessons.md`
+- `local/rate-card.md`: your prices. The lead asks for them on the first quote.
 
 ## Credits
 

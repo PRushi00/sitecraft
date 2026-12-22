@@ -1,6 +1,6 @@
 # sitecraft lessons
 
-Permanent. The live copy is `~/.claude/sitecraft/lessons.md`; this file is only its seed. The lead reads it at every start and appends one entry per client at close. Suggested rule changes are applied only after Nandan approves them.
+Permanent. The live copy is `~/.claude/sitecraft-team/local/lessons.md`; this file is only its seed. The lead reads it at every start and appends one entry per client at close. Suggested rule changes are applied only after Nandan approves them.
 
 Entry format:
 

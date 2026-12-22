@@ -1,0 +1,3 @@
+## Per-machine runtime data: never pushed (prices, sign-in state).
+/local/*
+!/local/README.md
