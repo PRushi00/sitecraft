@@ -80,6 +80,8 @@ vendor/
                            lookup (MIT). design/brand/design-system/ui-styling sub-skills skipped.
   unslop/                 Damir Sokolovsky's visual-slop fixer, for a site that already looks
                            AI-generated (CC BY 4.0 — keep the credit in any copy or adaptation)
+  never-write-like-this/  the writing rules for all website text (CC BY-SA 4.0, from Wikipedia's
+                           "Signs of AI writing")
 starter/SKILL.md          the /sitecraft start command (a user skill, like /hackathon)
 scripts/install-vendor.sh copies starter/ and vendor/ into ~/.claude/skills
 DECISIONS.md              the decision log
@@ -104,4 +106,5 @@ One repo, like squad13's. Its runtime data lives inside it at `local/` (`lessons
 - The 15 new claudedesignskills skills (Claude Design Skillstack), MIT.
 - ui-ux-pro-max (Next Level Builder), MIT.
 - unslop by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0 — its credit must travel with any copy or adaptation.
+- never-write-like-this ([PRushi00/never-write-like-this](https://github.com/PRushi00/never-write-like-this)), adapted from Wikipedia's "Signs of AI writing", CC BY-SA 4.0. Its licence file travels with it.
 - The Sanzo Wada color-combination reference (`~/.claude/skills/design-loop/references/`) is the `mattdesl/dictionary-of-colour-combinations` dataset, MIT, built on digitization by Dain M. Blodorn Kim.

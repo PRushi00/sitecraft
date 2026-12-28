@@ -234,6 +234,7 @@ The site isn't done until every line is true or marked n/a with a reason:
 - Playbook §11 targets are measured on the preview, not estimated.
 - Every item in the launch checklist is ticked.
 - No placeholder content. Copy comes from the client, or you wrote it and it's flagged for the client's approval. Every image and font is licensed and in the asset manifest.
+- All text you wrote for the site passed the `never-write-like-this` check (load that skill before writing any of it).
 - Legal pages exist where the site needs them: privacy policy if there's any form, analytics or cookie, and cookie consent if there are non-essential cookies. Give templates only, and tell Nandan the client must review them. You don't give legal advice.
 - The handover (filled from [templates/handover.md](templates/handover.md)) lets the client run the site without Nandan.
 
